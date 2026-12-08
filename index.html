@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="UNISIDE — pakaian casual dengan sentuhan elegan untuk setiap hari."
+  />
+  <title>UNISIDE — Everyday, Elevated</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <style>
+    :root {
+      --ink: #24231f;
+      --muted: #77736b;
+      --paper: #f7f5f0;
+      --white: #fffefa;
+      --olive: #77745d;
+      --line: #e7e3da;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--paper);
+      font-family: "DM Sans", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .announcement {
+      padding: 10px 20px;
+      color: var(--white);
+      background: var(--ink);
+      text-align: center;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 21px 7%;
+      background: var(--paper);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 5px;
+      text-decoration: none;
+    }
+
+    nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    nav a {
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+    }
+
+    nav a:hover {
+      color: var(--ink);
+    }
+
+    .hero {
+      min-height: 570px;
+      display: flex;
+      align-items: center;
+      padding: 80px 10%;
+      color: white;
+      background:
+        linear-gradient(90deg, rgb(24 23 20 / 66%), rgb(24 23 20 / 10%)),
+        url("images/hero.jpg") center 48% / cover,
+        #77745d;
+    }
+
+    .hero-content {
+      max-width: 550px;
+    }
+
+    .eyebrow {
+      margin: 0 0 18px;
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(48px, 8vw, 82px);
+      font-weight: 500;
+      line-height: 1.04;
+    }
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  padding: 80px 10%;
+  color: white;
+  background:
+    linear-gradient(90deg, rgb(0 0 0 / 48%), rgb(0 0 0 / 10%)),
+    url("uniside-logo.png") center / contain no-repeat,
+    #050505;
+}
+    }
+
+    .button {
+      display: inline-block;
+      padding: 14px 22px;
+      color: var(--ink);
+      background: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.2s ease;
+    }
+
+    .button:hover {
+      background: #e9e3d8;
+    }
+
+    .intro {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 78px 24px 62px;
+      text-align: center;
+    }
+
+    .intro .eyebrow {
+      color: var(--olive);
+    }
+
+    .intro h2,
+    .section-heading h2 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(32px, 5vw, 46px);
+      font-weight: 500;
+    }
+
+    .intro p {
+      max-width: 560px;
+      margin: 18px auto 0;
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .catalogue {
+      padding: 15px 7% 90px;
+    }
+
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .section-heading .eyebrow {
+      margin-bottom: 10px;
+      color: var(--olive);
+    }
+
+    .section-heading > a {
+      padding-bottom: 5px;
+      color: var(--muted);
+      font-size: 12px;
+      text-decoration: none;
+      border-bottom: 1px solid var(--olive);
+    }
+
+    .products {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: var(--white);
+    }
+
+    .image-wrap {
+      position: relative;
+      overflow: hidden;
+      background: #e8e4dc;
+    }
+
+    .image-wrap img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .card:hover .image-wrap img {
+      transform: scale(1.035);
+    }
+
+    .tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      padding: 7px 10px;
+      background: var(--paper);
+      font-size: 9px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .card-info {
+      padding: 17px 17px 19px;
+    }
+
+    .product-category {
+      margin: 0 0 7px;
+      color: var(--muted);
+      font-size: 10px;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+    }
+
+    .card-info h3 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 20px;
+      font-weight: 500;
+    }
+
+    .price {
+      margin: 8px 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .order-button {
+      display: block;
+      padding: 12px;
+      color: var(--ink);
+      border: 1px solid var(--ink);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-align: center;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .order-button:hover {
+      color: white;
+      background: var(--ink);
+    }
+
+    .brand-note {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #eae7df;
+    }
+
+    .brand-note-image {
+      min-height: 360px;
+      background: url("images/brand.jpg") center / cover, #d5d0c4;
+    }
+
+    .brand-note-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 55px 12%;
+    }
+
+    .brand-note-text .eyebrow {
+      color: var(--olive);
+    }
+
+    .brand-note-text h2 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(32px, 4vw, 46px);
+      font-weight: 500;
+    }
+
+    .brand-note-text p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    footer {
+      padding: 35px 7%;
+      color: #d7d3ca;
+      background: var(--ink);
+      text-align: center;
+    }
+
+    .footer-logo {
+      margin: 0 0 10px;
+      color: white;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 5px;
+    }
+
+    footer p {
+      margin: 6px 0;
+      font-size: 11px;
+    }
+
+    footer a {
+      color: white;
+      text-decoration: none;
+    }
+
+    @media (max-width: 760px) {
+      header {
+        padding: 18px 6%;
+      }
+
+      nav {
+        gap: 14px;
+      }
+
+      nav a {
+        font-size: 11px;
+      }
+
+      .hero {
+        min-height: 500px;
+        padding: 65px 7%;
+        background-position: 58% center;
+      }
+
+      .catalogue {
+        padding-right: 6%;
+        padding-left: 6%;
+      }
+
+      .products {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .brand-note {
+        grid-template-columns: 1fr;
+      }
+
+      .brand-note-image {
+        min-height: 280px;
+      }
+
+      .brand-note-text {
+        padding: 42px 8%;
+      }
+    }
+
+    @media (max-width: 430px) {
+      .logo {
+        font-size: 18px;
+        letter-spacing: 3px;
+      }
+
+      nav {
+        gap: 10px;
+      }
+
+      nav a {
+        font-size: 10px;
+      }
+
+      .section-heading {
+        align-items: start;
+        flex-direction: column;
+      }
+
+      .products {
+        gap: 10px;
+      }
+
+      .card-info {
+        padding: 13px 11px;
+      }
+
+      .card-info h3 {
+        font-size: 17px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="announcement">Everyday essentials, made to feel special</div>
+
+  <header>
+    <a class="logo" href="#">UNISIDE</a>
+    <nav aria-label="Navigasi utama">
+      <a href="#home">Home</a>
+      <a href="#catalogue">Catalogue</a>
+      <a href="#about">Our story</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-content">
+        <p class="eyebrow">Casual, with a little more meaning</p>
+        <h1>Everyday,<br />elevated.</h1>
+        <p>
+          Gaya santai untuk hari-hari biasa, dengan detail yang terasa istimewa.
+          Kenalkan, UNISIDE.
+        </p>
+        <a class="button" href="#catalogue">Jelajahi koleksi</a>
+      </div>
+    </section>
+
+    <section class="intro">
+      <p class="eyebrow">The UNISIDE feeling</p>
+      <h2>Nyaman dipakai.<br />Mudah jadi favorit.</h2>
+      <p>
+        Kami percaya pakaian terbaik adalah pakaian yang membuatmu merasa
+        nyaman menjadi diri sendiri—dari pagi yang santai hingga malam yang
+        penuh cerita.
+      </p>
+    </section>
+
+    <section class="catalogue" id="catalogue">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow">Pilihan untukmu</p>
+          <h2>Our catalogue</h2>
+        </div>
+        <a href="#catalogue">Lihat koleksi</a>
+      </div>
+
+      <div class="products" id="products"></div>
+    </section>
+
+    <section class="brand-note" id="about">
+      <div class="brand-note-image" role="img" aria-label="Koleksi UNISIDE"></div>
+      <div class="brand-note-text">
+        <p class="eyebrow">Made for your everyday</p>
+        <h2>Simple pieces.<br />A personal feeling.</h2>
+        <p>
+          UNISIDE hadir untuk menemani keseharianmu lewat potongan yang
+          sederhana, nyaman, dan mudah dipadukan. Sedikit sentuhan elegan,
+          tanpa kehilangan rasa santainya.
+        </p>
+        <a class="button" href="#catalogue">Temukan favoritmu</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p class="footer-logo">UNISIDE</p>
+    <p>Everyday, elevated.</p>
+    <p>© <span id="year"></span> UNISIDE. All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Ganti dengan nomor WhatsApp kamu.
+    // Contoh: 08123456789 ditulis sebagai 628123456789.
+    const WA_NUMBER = "628123456789";
+
+    // Ganti nama, harga, dan nama foto dengan produkmu.
+const products = [
+  {
+    name: "Kaos Hitam UNISIDE",
+    category: "Essential · Black",
+    price: 129000,
+    image: "Kaos Hitam UNISIDE Berlogo Metalik.png",
+    tag: "Best seller"
+  },
+  {
+    name: "Kaos Marun UNISIDE",
+    category: "Casual · Maroon",
+    price: 129000,
+    image: "Kaos Marun dengan Logo UNISIDE-2.png",
+    tag: "New arrival"
+  },
+  {
+    name: "Hoodie Maroon UNISIDE",
+    category: "Casual · Maroon",
+    price: 279000,
+    image: "Model Streetwear Hoodie Maroon UNISIDE.png",
+    tag: "UNISIDE pick"
+  }
+];
+
+    const productList = document.getElementById("products");
+
+    products.forEach((product) => {
+      const price = new Intl.NumberFormat("id-ID", {
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+      }).format(product.price);
+
+      const message = `Halo UNISIDE, saya tertarik dengan ${product.name}.`;
+      const whatsappLink =
+        `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+
+      const card = document.createElement("article");
+      card.className = "card";
+
+      card.innerHTML = `
+        <div class="image-wrap">
+          <img src="${product.image}" alt="${product.name}" loading="lazy" />
+          <span class="tag">${product.tag}</span>
+        </div>
+        <div class="card-info">
+          <p class="product-category">${product.category}</p>
+          <h3>${product.name}</h3>
+          <p class="price">${price}</p>
+          <a
+            class="order-button"
+            href="${whatsappLink}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Pesan lewat WhatsApp
+          </a>
+        </div>
+      `;
+
+      productList.appendChild(card);
+    });
+
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
